@@ -41,5 +41,7 @@
     <PackageReference Include="System.Collections" Version="4.3.0" />
     <PackageReference Include="System.Collections.Immutable" Version="10.0.1" />
     <PackageReference Include="System.Reflection.Metadata" Version="10.0.1" />
+    <!-- Not used directly. RestSharp 113 and 114 ask for 10.0.0, which has known vulnerabilities. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 </Project>
