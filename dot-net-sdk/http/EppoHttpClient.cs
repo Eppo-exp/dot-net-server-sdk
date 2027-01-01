@@ -127,9 +127,8 @@ public class EppoHttpClient
         }
         request.AddHeaders(headers);
 
-        var client = new RestClient(
-            _baseUrl + url,
-            configureSerialization: s => s.UseNewtonsoftJson()
+        var client = new RestClient(_baseUrl + url, configureSerialization: s =>
+            s.UseNewtonsoftJson()
         );
         var restResponse = client.Execute<TResource>(request);
 
@@ -148,8 +147,7 @@ public class EppoHttpClient
         string? eTag;
         try
         {
-            eTag =
-                restResponse.Headers?.ToList()?.Find(x => x.Name == "ETag").Value?.ToString()
+            eTag = restResponse.Headers?.ToList()?.Find(x => x.Name == "ETag").Value?.ToString()
                 ?? null;
         }
         catch (Exception)
