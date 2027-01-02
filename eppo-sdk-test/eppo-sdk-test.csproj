@@ -10,27 +10,25 @@
     <TargetFrameworks>net7.0;net8.0;net10.0</TargetFrameworks>
 
     <!-- default (net7.0-specific) versions -->
-    <MicrosoftNETTestSdkVersion>17.8.0</MicrosoftNETTestSdkVersion>
-    <NUnitAdapterVersion>4.5.0</NUnitAdapterVersion>
+    <MicrosoftNETTestSdkVersion>17.13.0</MicrosoftNETTestSdkVersion>
+    <NUnitAdapterVersion>5.2.0</NUnitAdapterVersion>
 
     <!-- net8.0+ (including net10.0 and future versions) -->
     <MicrosoftNETTestSdkVersion
       Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))"
-      >18.0.1</MicrosoftNETTestSdkVersion
-    >
+      >18.13.0</MicrosoftNETTestSdkVersion>
     <NUnitAdapterVersion
       Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))"
-      >6.0.1</NUnitAdapterVersion
-    >
+      >6.4.0</NUnitAdapterVersion>
   </PropertyGroup>
   <!-- Common packages for all frameworks -->
   <ItemGroup>
-    <PackageReference Include="FluentAssertions" Version="7.2.0" />
+    <PackageReference Include="FluentAssertions" Version="7.2.1" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="8.0.0" />
-    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="Moq" Version="4.21.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="NUnit" Version="4.4.0" />
-    <PackageReference Include="NUnit.Analyzers" Version="4.11.2">
+    <PackageReference Include="NUnit" Version="4.6.1" />
+    <PackageReference Include="NUnit.Analyzers" Version="4.16.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
@@ -38,8 +36,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="WireMock.Net" Version="1.19.0" />
-    <PackageReference Include="WireMock.Net.FluentAssertions" Version="1.19.0" />
+    <PackageReference Include="WireMock.Net" Version="2.39.0" />
+    <PackageReference Include="WireMock.Net.FluentAssertions" Version="2.39.0" />
   </ItemGroup>
 
   <!-- Framework-specific test dependencies -->
