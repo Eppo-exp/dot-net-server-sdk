@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
     <RootNamespace>eppo_sdk</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -41,7 +41,10 @@
     <PackageReference Include="System.Collections" Version="4.3.0" />
     <PackageReference Include="System.Collections.Immutable" Version="10.0.1" />
     <PackageReference Include="System.Reflection.Metadata" Version="10.0.1" />
-    <!-- Not used directly. RestSharp 113 and 114 ask for 10.0.0, which has known vulnerabilities. -->
+  </ItemGroup>
+  <!-- Not used directly. For netstandard2.0, RestSharp 113 and 114 ask for 10.0.0, which has known
+       vulnerabilities. For net8.0, RestSharp uses the version in the .NET runtime. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 </Project>
